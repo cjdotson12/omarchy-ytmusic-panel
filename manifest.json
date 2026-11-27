@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.cjdotson12.ytmusic-panel",
+  "name": "YouTube Music",
+  "version": "1.0.0",
+  "author": "cjdotson",
+  "license": "MIT",
+  "description": "Search and play YouTube Music (no account) from the Omarchy bar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "Panel.qml"},
+  "barWidget": {
+    "displayName": "YouTube Music",
+    "description": "Album art in the bar while playing, with transport controls and search for YouTube Music.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {"iconSize": 20},
+    "schema": [
+      {"key": "iconSize", "type": "integer", "label": "Icon size", "min": 8, "max": 24, "step": 1, "defaultValue": 20}
+    ]
+  }
+}

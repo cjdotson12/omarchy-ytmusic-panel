@@ -3,6 +3,8 @@
 An Omarchy bar widget for searching and playing YouTube Music from the top bar. You don't need an account or login.
 Plugin ID: `io.github.cjdotson12.ytmusic-panel`.
 
+![YouTube Music panel in the Omarchy bar](preview.png)
+
 ## Requirements
 - Omarchy with the Quattro shell (plugin support)
 - `mpv`, `yt-dlp` and `python` (`sudo pacman -S --needed mpv yt-dlp python`)
@@ -33,6 +35,8 @@ of the plugin being disabled or removed, or of the shell quitting. Runtime state
 `$XDG_RUNTIME_DIR/ytmusic-panel/`, which is cleared at logout.
 
 ## Usage
+![Controls and keyboard shortcuts](docs/controls.png)
+
 Click the bar item to open the panel. Type to search, Enter plays, Esc closes. Prev / play-pause / next and a
 progress bar sit above the results. Results after the one you play are queued for next/prev.
 
@@ -43,6 +47,8 @@ monitor (`parec`) if that fails. Levels are computed in memory and discarded: no
 and the capture process runs only while the visualizer is active and audio is playing.
 
 ## Layout
+![How it works](docs/how-it-works.png)
+
 `Panel.qml`, `Service.qml` (UI) · `backend/ytm.py` (search + mpv control, one JSON line per command, `watch` streams status) ·
 `tools/fake-ytm.py` (offline fake with the same interface) · `tests/contract_test.py` · `PROTOCOL.md` (contract).
 
@@ -54,6 +60,8 @@ YTM_AO=null YTM_VOLUME=5 YTM_RUNTIME_DIR=$(mktemp -d) \
 ```
 
 ## Data and privacy
+![Data and privacy](docs/privacy.png)
+
 No account, cookies or personal data are sent. Network access is limited to Google/YouTube hosts: search via
 `ytmusicapi` (music.youtube.com), audio resolved by `yt-dlp`, and album art only from `*.googleusercontent.com`,
 `*.ytimg.com`, `*.ggpht.com` over https (max 2 MB, cached in `$XDG_RUNTIME_DIR/ytmusic-panel/`, wiped on logout).

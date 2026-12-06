@@ -463,6 +463,13 @@ Panel {
             ? Border.controlSpec("focus", root.foreground, root.accent)
             : Border.controlSpec("normal", root.foreground, root.accent)
 
+          // The padding and icon should focus the editor too.
+          MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.IBeamCursor
+            onClicked: { root.cursor = -1; searchInput.forceActiveFocus() }
+          }
+
           Text {
             id: searchIcon
             anchors.left: parent.left
@@ -475,14 +482,22 @@ Panel {
             font.pixelSize: Style.font.body
           }
 
-          FilterInput {
+          TextInput {
             id: searchInput
+            focus: true
+            clip: true
+            activeFocusOnPress: true
+            selectByMouse: true
+            Keys.priority: Keys.BeforeItem
+            Keys.forwardTo: [keys]
+            Keys.onPressed: function(event) {
+              if (event.modifiers & (Qt.AltModifier | Qt.MetaModifier)) event.accepted = true
+            }
             anchors.left: searchIcon.right
             anchors.leftMargin: Style.space(8)
             anchors.right: parent.right
             anchors.rightMargin: Style.space(10)
             anchors.verticalCenter: parent.verticalCenter
-            keyHandler: keys
             color: root.foreground
             selectionColor: Style.selectionFill
             font.family: root.fontFamily

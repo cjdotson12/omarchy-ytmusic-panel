@@ -46,11 +46,9 @@ Item {
   readonly property bool active: state === "playing" || state === "paused" || state === "loading"
   readonly property bool playing: state === "playing"
 
-  // Prefers <plugin>/.venv/bin/python, falling back to python3. The paths ride
-  // in as positional arguments, so nothing is interpolated into the shell text.
-  readonly property string launcher: 'py="$1/.venv/bin/python"; [ -x "$py" ] || py=python3; script="$2"; shift 2; exec "$py" "$script" "$@"'
+  // System python3; ytmusicapi is vendored in backend/vendor, so there is no setup step.
   function argvFor(args) {
-    return ["sh", "-c", launcher, "sh", pluginDir, backend].concat(args.map(function(a) { return String(a) }))
+    return ["python3", backend].concat(args.map(function(a) { return String(a) }))
   }
 
   function applyStatus(raw) {

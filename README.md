@@ -1,36 +1,45 @@
 # YouTube Music for Omarchy
 
-An Omarchy bar widget for searching and playing YouTube Music from the top bar. You don't need an account or login.
-Plugin ID: `io.github.cjdotson12.ytmusic-panel`.
+A YouTube Music player in the [Omarchy](https://github.com/basecamp/omarchy) bar. Search songs, albums and playlists,
+then play them with a queue, album art, volume and a live visualizer. No account, no login, nothing to configure.
+
+```
+omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git --enable
+```
 
 ![YouTube Music panel in the Omarchy bar](preview.png)
 
+If it's useful to you, please [star the repo on GitHub](https://github.com/cjdotson12/omarchy-ytmusic-panel). Stars
+are how other Omarchy users find it.
+
+Plugin ID: `io.github.cjdotson12.ytmusic-panel`.
+
 ## Requirements
-- Omarchy with the Quattro shell (plugin support)
-- `mpv`, `yt-dlp` and `python` (`sudo pacman -S --needed mpv yt-dlp python`)
+- [Omarchy](https://github.com/basecamp/omarchy) with the Quattro shell (plugin support)
+- That's it: `mpv`, `yt-dlp`, `python` and `python-requests` already ship with Omarchy, and
+  [`ytmusicapi`](https://github.com/sigma67/ytmusicapi) is bundled in `backend/vendor/`. If you've removed any of
+  them, reinstall the `mpv`, `yt-dlp` and `python` packages.
 - PipeWire `pw-record` or PulseAudio `parec`, for the visualizer only (both come with Omarchy)
-- [`ytmusicapi`](https://github.com/sigma67/ytmusicapi), which the setup step below installs into a venv inside the
-  plugin folder. Nothing is installed system-wide.
+
+If `python-ytmusicapi` is installed system-wide, the plugin uses that copy instead of the bundled one.
 
 ## Install
 ```
-omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git
-~/.config/omarchy/plugins/io.github.cjdotson12.ytmusic-panel/tools/setup.sh
-omarchy plugin enable io.github.cjdotson12.ytmusic-panel
+omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git --enable
 ```
 The widget goes in the right section of the bar by default. To move it, run
 `omarchy bar move io.github.cjdotson12.ytmusic-panel --section center`. The `iconSize` setting controls the icon size.
 While a track plays, the bar icon shows the album art. Otherwise it shows a music note. The widget works with the bar
 on any edge.
 
-`setup.sh` builds the venv with `--copies` and removes its `lib64` symlink, because Omarchy rejects symlinks inside plugin folders.
+Upgrading from 1.0? The old `.venv` folder is no longer used. You can delete it from the plugin folder.
 
 ## Update and remove
 ```
 omarchy plugin update io.github.cjdotson12.ytmusic-panel
 omarchy plugin remove io.github.cjdotson12.ytmusic-panel
 ```
-Removing the plugin deletes its folder, venv included. If music is playing, the player stops within about 25 seconds
+Removing the plugin deletes its folder. If music is playing, the player stops within about 25 seconds
 of the plugin being disabled or removed, or of the shell quitting. Runtime state lives in
 `$XDG_RUNTIME_DIR/ytmusic-panel/`, which is cleared at logout.
 
@@ -50,13 +59,13 @@ and the capture process runs only while the visualizer is active and audio is pl
 ![How it works](docs/how-it-works.png)
 
 `Panel.qml`, `Service.qml` (UI) · `backend/ytm.py` (search + mpv control, one JSON line per command, `watch` streams status) ·
-`tools/fake-ytm.py` (offline fake with the same interface) · `tests/contract_test.py` · `PROTOCOL.md` (contract).
+`backend/vendor/` (bundled ytmusicapi) · `tools/fake-ytm.py` (offline fake with the same interface) · `tools/record-demo.sh` (README GIF) · `tests/contract_test.py` · `PROTOCOL.md` (contract).
 
 ## Testing
 ```
 python3 tests/contract_test.py tools/fake-ytm.py
 YTM_AO=null YTM_VOLUME=5 YTM_RUNTIME_DIR=$(mktemp -d) \
-  .venv/bin/python tests/contract_test.py backend/ytm.py --network   # real backend; isolated runtime dir, needs network + mpv
+  python3 tests/contract_test.py backend/ytm.py --network   # real backend; isolated runtime dir, needs network + mpv
 ```
 
 ## Data and privacy
@@ -66,6 +75,11 @@ No account, cookies or personal data are sent. Network access is limited to Goog
 `ytmusicapi` (music.youtube.com), audio resolved by `yt-dlp`, and album art only from `*.googleusercontent.com`,
 `*.ytimg.com`, `*.ggpht.com` over https (max 2 MB, cached in `$XDG_RUNTIME_DIR/ytmusic-panel/`, wiped on logout).
 The visualizer never stores or transmits audio (see above). Nothing is written outside this folder except that runtime directory.
+
+## Links
+- Omarchy: <https://github.com/basecamp/omarchy>
+- This plugin: <https://github.com/cjdotson12/omarchy-ytmusic-panel>
+- ytmusicapi: <https://github.com/sigma67/ytmusicapi>
 
 ## Disclaimer
 This is an unofficial community plugin. It is not affiliated with or endorsed by Google or YouTube. Use it in line with YouTube's Terms of Service.

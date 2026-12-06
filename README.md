@@ -1,13 +1,13 @@
 # YouTube Music for Omarchy
 
-A YouTube Music player in the [Omarchy](https://github.com/basecamp/omarchy) bar. Search songs, albums and playlists,
+A YouTube Music player in the [Omarchy](https://github.com/omacom/omarchy) bar. Search songs, albums and playlists,
 then play them with a queue, album art, volume and a live visualizer. No account, no login, nothing to configure.
 
 ```
 omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git --enable
 ```
 
-![YouTube Music panel in the Omarchy bar](preview.png)
+![Searching for Frank Ocean and playing a track from the Omarchy bar](docs/demo.gif)
 
 If it's useful to you, please [star the repo on GitHub](https://github.com/cjdotson12/omarchy-ytmusic-panel). Stars
 are how other Omarchy users find it.
@@ -15,7 +15,7 @@ are how other Omarchy users find it.
 Plugin ID: `io.github.cjdotson12.ytmusic-panel`.
 
 ## Requirements
-- [Omarchy](https://github.com/basecamp/omarchy) with the Quattro shell (plugin support)
+- [Omarchy](https://github.com/omacom/omarchy) with the Quattro shell (plugin support)
 - That's it: `mpv`, `yt-dlp`, `python` and `python-requests` already ship with Omarchy, and
   [`ytmusicapi`](https://github.com/sigma67/ytmusicapi) is bundled in `backend/vendor/`. If you've removed any of
   them, reinstall the `mpv`, `yt-dlp` and `python` packages.
@@ -44,10 +44,10 @@ of the plugin being disabled or removed, or of the shell quitting. Runtime state
 `$XDG_RUNTIME_DIR/ytmusic-panel/`, which is cleared at logout.
 
 ## Usage
-![Controls and keyboard shortcuts](docs/controls.png)
+![The panel and its keyboard shortcuts](docs/controls.png)
 
-Click the bar item to open the panel. Type to search, Enter plays, Esc closes. Prev / play-pause / next and a
-progress bar sit above the results. Results after the one you play are queued for next/prev.
+Click the bar icon, type, and press Enter to search. Pick a result with ↓ and Enter (or click it); the results after
+it queue up for next/prev. While the search box has text, use Ctrl with Space and ←/→.
 
 ## Visualizer
 The bar item shows a small live spectrum (12 bands, `ytm.py viz`). It only reads audio *levels* of the plugin's own
@@ -77,7 +77,7 @@ No account, cookies or personal data are sent. Network access is limited to Goog
 The visualizer never stores or transmits audio (see above). Nothing is written outside this folder except that runtime directory.
 
 ## Links
-- Omarchy: <https://github.com/basecamp/omarchy>
+- Omarchy: <https://github.com/omacom/omarchy>
 - This plugin: <https://github.com/cjdotson12/omarchy-ytmusic-panel>
 - ytmusicapi: <https://github.com/sigma67/ytmusicapi>
 

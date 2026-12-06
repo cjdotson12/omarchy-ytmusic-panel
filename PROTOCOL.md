@@ -3,7 +3,7 @@
 Plugin id `io.github.cjdotson12.ytmusic-panel`, folder `~/.config/omarchy/plugins/io.github.cjdotson12.ytmusic-panel/`. Everything lives here. No files outside it
 except runtime state in `$XDG_RUNTIME_DIR/ytmusic-panel/` (socket, pid, art cache; wiped on logout).
 
-## Backend: `backend/ytm.py` (Python 3, stdlib + `ytmusicapi`, shells out to `mpv` and `yt-dlp`)
+## Backend: `backend/ytm.py` (Python 3, stdlib + `ytmusicapi` (system copy if installed, else bundled in `backend/vendor/`), shells out to `mpv` and `yt-dlp`)
 Every subcommand prints ONE line of JSON on stdout and exits (except `watch`). Errors: `{"ok":false,"error":"msg"}`.
 - `ytm.py search <query> [--limit 8]` -> `{"ok":true,"results":[{"videoId","title","artist","album","duration":secs,"thumb":"<https url>"}]}`
 - `ytm.py play <videoId> [--title T --artist A --thumb URL]` -> starts mpv (audio only, `--no-video`, IPC socket) playing it; replaces current track.

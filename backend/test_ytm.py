@@ -3,7 +3,7 @@
 Run: python3 test_ytm.py"""
 import json, os, shutil, subprocess, sys, tempfile, time, unittest
 
-PY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", "bin", "python")
+PY = sys.executable
 HERE = os.path.dirname(os.path.abspath(__file__))
 YTM = os.path.join(HERE, "ytm.py")
 TRACKS = [

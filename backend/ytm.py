@@ -72,10 +72,14 @@ def names(lst):
 
 
 def need_api():
+    # A system ytmusicapi (pacman python-ytmusicapi) wins; otherwise use the vendored copy.
+    vendor = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vendor")
+    if vendor not in sys.path:
+        sys.path.append(vendor)
     try:
         from ytmusicapi import YTMusic
-    except ImportError:
-        fail("ytmusicapi missing: run tools/setup.sh in the plugin folder")
+    except ImportError as e:
+        fail("ytmusicapi could not load (%s); is python-requests installed?" % cap(str(e)))
     return YTMusic()
 
 

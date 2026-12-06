@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.cjdotson12.ytmusic-panel",
   "name": "YouTube Music",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "cjdotson",
   "license": "MIT",
-  "description": "Search and play YouTube Music (no account) from the Omarchy bar.",
+  "description": "YouTube Music player in the Omarchy bar: no account needed. Search songs, albums and playlists, with a queue, album art, volume and a live visualizer.",
   "kinds": ["bar-widget"],
   "entryPoints": {"barWidget": "Panel.qml"},
   "barWidget": {

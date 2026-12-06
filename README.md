@@ -44,8 +44,6 @@ of the plugin being disabled or removed, or of the shell quitting. Runtime state
 `$XDG_RUNTIME_DIR/ytmusic-panel/`, which is cleared at logout.
 
 ## Usage
-![Searching for Frank Ocean and playing a track from the Omarchy bar](docs/demo.gif)
-
 ![The panel and its keyboard shortcuts](docs/controls.png)
 
 Click the bar icon, type, and press Enter to search. Pick a result with ↓ and Enter (or click it); the results after
@@ -61,7 +59,7 @@ and the capture process runs only while the visualizer is active and audio is pl
 ![How it works](docs/how-it-works.png)
 
 `Panel.qml`, `Service.qml` (UI) · `backend/ytm.py` (search + mpv control, one JSON line per command, `watch` streams status) ·
-`backend/vendor/` (bundled ytmusicapi) · `tools/fake-ytm.py` (offline fake with the same interface) · `tools/record-demo.sh` (README GIF) · `tests/contract_test.py` · `PROTOCOL.md` (contract).
+`backend/vendor/` (bundled ytmusicapi) · `tools/fake-ytm.py` (offline fake with the same interface) · `tests/contract_test.py` · `PROTOCOL.md` (contract).
 
 ## Testing
 ```

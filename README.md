@@ -1,13 +1,13 @@
 # YouTube Music for Omarchy
 
+![YouTube Music panel open in the Omarchy bar, playing Frank Ocean. No account needed.](preview.png)
+
 A YouTube Music player in the [Omarchy](https://github.com/omacom/omarchy) bar. Search songs, albums and playlists,
 then play them with a queue, album art, volume and a live visualizer. No account, no login, nothing to configure.
 
 ```
 omarchy plugin add https://github.com/cjdotson12/omarchy-ytmusic-panel.git --enable
 ```
-
-![Searching for Frank Ocean and playing a track from the Omarchy bar](docs/demo.gif)
 
 If it's useful to you, please [star the repo on GitHub](https://github.com/cjdotson12/omarchy-ytmusic-panel). Stars
 are how other Omarchy users find it.
@@ -44,6 +44,8 @@ of the plugin being disabled or removed, or of the shell quitting. Runtime state
 `$XDG_RUNTIME_DIR/ytmusic-panel/`, which is cleared at logout.
 
 ## Usage
+![Searching for Frank Ocean and playing a track from the Omarchy bar](docs/demo.gif)
+
 ![The panel and its keyboard shortcuts](docs/controls.png)
 
 Click the bar icon, type, and press Enter to search. Pick a result with ↓ and Enter (or click it); the results after
